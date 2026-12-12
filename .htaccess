@@ -2,6 +2,11 @@ DirectoryIndex index.html
 
 RewriteEngine On
 
+# Consolidate the bare domain on the preferred HTTPS www host.
+RewriteCond %{HTTP_HOST} ^reshmasuresh\.com(?::[0-9]+)?$ [NC]
+RewriteCond %{THE_REQUEST} "^\S+\s+(?:https?://[^/\s]+)?(/[^?\s]*)"
+RewriteRule ^ https://www.reshmasuresh.com%1 [R=301,L,NE]
+
 # Redirect old /service/, /seo/, and legacy course URLs to /services/
 RewriteRule ^seo/?$ /services/seo/ [R=301,L]
 RewriteRule ^service/seo/?$ /services/seo/ [R=301,L]
